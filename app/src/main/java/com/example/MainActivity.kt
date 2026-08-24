@@ -72,7 +72,7 @@ enum class NavigationTab(val title: String, val icon: ImageVector, val tag: Stri
     ANALYTICS("วิเคราะห์ผลผลิต", Icons.Default.Analytics, "tab_analytics"),
     WEEKLY("ประมวลผลสัปดาห์", Icons.Default.Alarm, "tab_weekly"),
     AUDIT("สัญญา & Audit", Icons.Default.History, "tab_audit"),
-    AUTH("Google Login", Icons.Default.AccountCircle, "tab_auth"),
+    AUTH("สมาชิก & แดชบอร์ด", Icons.Default.AccountCircle, "tab_auth"),
     SHEETS("Google Sheets", Icons.Default.CloudSync, "tab_sheets")
 }
 
@@ -266,8 +266,18 @@ fun CoopMainApp(viewModel: CoopViewModel) {
 
                     NavigationTab.AUTH -> AuthScreen(
                         currentUser = currentUser,
+                        members = members,
+                        allContracts = allContracts,
+                        transactionLogs = transactionLogs,
                         onSignInSuccess = { viewModel.updateUserAccount(it) },
-                        onSignOut = { viewModel.toggleGoogleSignIn(false) }
+                        onSignOut = { viewModel.toggleGoogleSignIn(false) },
+                        onNavigateToPayment = { memberCode ->
+                            viewModel.setSelectedMemberCode(memberCode)
+                            currentTab = NavigationTab.PAYMENT
+                        },
+                        onSelectMember = { memberCode ->
+                            viewModel.setSelectedMemberCode(memberCode)
+                        }
                     )
 
                     NavigationTab.SHEETS -> GoogleSheetsSyncScreen(

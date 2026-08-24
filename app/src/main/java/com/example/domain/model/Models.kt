@@ -67,5 +67,7 @@ data class UserAccount(
     val displayName: String,
     val role: String,
     val avatarUrl: String?,
-    val isSignedIn: Boolean
+    val isSignedIn: Boolean,
+    val memberCode: String? = null,
+    val uid: String? = null
 )
