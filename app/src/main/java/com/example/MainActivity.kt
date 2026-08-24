@@ -66,7 +66,7 @@ import com.example.ui.viewmodel.CoopViewModel
 
 enum class NavigationTab(val title: String, val icon: ImageVector, val tag: String) {
     SEARCH("ค้นหาสมาชิก", Icons.Default.Search, "tab_search"),
-    PAYMENT("รับชำระหนี้", Icons.Default.Payments, "tab_payment"),
+    PAYMENT("Pay Debt", Icons.Default.Payments, "tab_payment"),
     LOANS("สรุปสัญญาหนี้", Icons.Default.ReceiptLong, "tab_loans"),
     HISTORY("ประวัติหักชำระ", Icons.Default.Receipt, "tab_history"),
     ANALYTICS("วิเคราะห์ผลผลิต", Icons.Default.Analytics, "tab_analytics"),

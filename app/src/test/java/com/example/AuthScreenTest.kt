@@ -68,6 +68,24 @@ class AuthScreenTest {
     }
 
     @Test
+    fun testUserAccount_signOutToggle() {
+        val activeUser = UserAccount(
+            email = "somchai.meesuk@gmail.com",
+            displayName = "นายสมชาย มีสุข",
+            role = "Cooperative Member (MB-001)",
+            avatarUrl = null,
+            isSignedIn = true,
+            memberCode = "MB-001",
+            uid = "fb_uid_test_12345"
+        )
+        assertTrue(activeUser.isSignedIn)
+
+        val signedOutUser = activeUser.copy(isSignedIn = false)
+        org.junit.Assert.assertFalse(signedOutUser.isSignedIn)
+        assertEquals("somchai.meesuk@gmail.com", signedOutUser.email)
+    }
+
+    @Test
     fun testDebtCalculations_forActiveMember() {
         val activeContracts = sampleContracts.filter { it.status.equals("Active", ignoreCase = true) }
         val totalDebtRemaining = activeContracts.sumOf { it.principal + it.overdueInterest + it.penaltyFee + it.currentInterest }

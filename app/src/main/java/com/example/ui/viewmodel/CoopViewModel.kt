@@ -198,8 +198,19 @@ class CoopViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleGoogleSignIn(isSignedIn: Boolean) {
+        if (!isSignedIn) {
+            try {
+                com.google.firebase.auth.FirebaseAuth.getInstance().signOut()
+            } catch (_: Exception) {
+                // Firebase might not be initialized in test or offline environment
+            }
+        }
         repository.toggleGoogleSignIn(isSignedIn)
         _uiEventMessage.value = if (isSignedIn) "ลงชื่อเข้าใช้ด้วย Google Account แล้ว" else "ลงชื่อออกจากระบบแล้ว"
+    }
+
+    fun signOut() {
+        toggleGoogleSignIn(false)
     }
 
     fun updateUserAccount(user: UserAccount) {

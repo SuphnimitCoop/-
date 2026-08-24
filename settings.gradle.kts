@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "SupphanimitCoop"
+rootProject.name = "Pay Debt"
 
 include(":app")

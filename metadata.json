@@ -1,5 +1,5 @@
 {
-  "name": "สหกรณ์ศุภนิมิต",
+  "name": "Pay Debt",
   "description": "ระบบรับชำระหนี้โครงการส่งเสริมอาชีพสมาชิก สหกรณ์การเกษตรศุภนิมิตมหาสารคาม จำกัด (Version 1.0.0)",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
